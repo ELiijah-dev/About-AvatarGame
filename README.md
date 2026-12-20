@@ -74,6 +74,8 @@ feuille de sprites :
 
 ![Dossier des effets d'air](dossier_element_air.png)
 
+![Dossier des effets de terre](dossier_element_terre.png)
+
 ## Pourquoi on voit parfois de petits défauts
 
 En zoomant sur une image isolée — une seule case de la feuille de sprites, à l'arrêt — on peut
