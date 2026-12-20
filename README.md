@@ -33,9 +33,10 @@ animé classique image par image.
 
 ## La bibliothèque qui fait tourner ça : rsheet
 
-Tout ce système d'animation repose sur **rsheet**, une bibliothèque Python écrite spécifiquement
-pour ce genre de problème, publiée séparément sur PyPI (`pip install rsheet`) — un projet à part
-entière, générique, qui ne dépend pas de ce jeu et pourrait servir à n'importe quelle animation 2D.
+Tout ce système d'animation repose sur [**rsheet**](https://github.com/ELiijah-dev/rsheet), une
+bibliothèque Python écrite spécifiquement pour ce genre de problème, publiée séparément sur PyPI
+(`pip install rsheet`) — un projet à part entière, générique, qui ne dépend pas de ce jeu et
+pourrait servir à n'importe quelle animation 2D.
 
 Concrètement, rsheet s'occupe de plusieurs étapes que ce jeu ne gère pas lui-même :
 
@@ -87,6 +88,20 @@ fraction de seconde avant d'être remplacée par la suivante : l'œil n'a pas le
 sur un détail aussi fin, surtout en plein mouvement ou en plein combat. C'est le même principe qui
 permet à un dessin animé de paraître fluide alors que chaque image, prise isolément, est parfois
 imparfaite.
+
+## Les arènes
+
+Chaque nation a son arène, pensée pour correspondre à son élément : la pierre et les bannières
+vertes du Royaume de la Terre, l'acier et les usines de la Nation du Feu, la glace et les canaux
+de la Tribu de l'Eau, les hauteurs et les temples de pierre du Peuple de l'Air.
+
+![Arène Royaume de la Terre](arene_terre.png)
+
+![Arène Nation du Feu](arene_feu.png)
+
+![Arène Tribu de l'Eau](arene_eau.png)
+
+![Arène Peuple de l'Air](arene_air.png)
 
 ## Le résultat, en plein combat
 
