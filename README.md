@@ -31,17 +31,44 @@ Pendant le jeu, le moteur affiche une case de cette image après l'autre, très 
 par seconde) : c'est ce défilement qui donne l'illusion du mouvement, exactement comme un dessin
 animé classique image par image.
 
-Pour savoir où coupe chaque case sur une image aussi large, le jeu a besoin de connaître les
-coordonnées précises de chacune. Calculer ça à chaque lancement serait lent, donc le résultat est
-mis de côté dans une version « prête à l'emploi », relue directement au démarrage suivant :
+## La bibliothèque qui fait tourner ça : rsheet
 
-![Feuille mise en cache](aang_feuille_cache.png)
+Tout ce système d'animation repose sur **rsheet**, une bibliothèque Python écrite spécifiquement
+pour ce genre de problème, publiée séparément sur PyPI (`pip install rsheet`) — un projet à part
+entière, générique, qui ne dépend pas de ce jeu et pourrait servir à n'importe quelle animation 2D.
+
+Concrètement, rsheet s'occupe de plusieurs étapes que ce jeu ne gère pas lui-même :
+
+- **Détection automatique des cases.** Pas besoin de découper la feuille à la main ni de respecter
+  une grille régulière : rsheet analyse l'image et retrouve tout seul où commence et où finit
+  chaque pose, même sur une feuille irrégulière ou pleine de trous.
+- **Suppression du fond.** La feuille d'origine a un fond plein ; rsheet le retire et enregistre le
+  résultat dans un fichier « cache » pour ne pas avoir à refaire ce calcul à chaque lancement du
+  jeu — c'est exactement ce que montre l'image suivante, reconnaissable à son suffixe
+  `_rsheet_bg_cache` :
+
+  ![Feuille mise en cache par rsheet](aang_feuille_cache.png)
+
+- **Normalisation des tailles.** Une fois les poses découpées, elles n'ont pas forcément toutes
+  exactement la même taille ou le même point d'ancrage ; rsheet uniformise ça pour que le
+  personnage ne « saute » pas visuellement d'une pose à l'autre.
+- **Préparation à l'avance (« baking »).** Les variantes les plus coûteuses à calculer — le
+  personnage retourné pour regarder à gauche plutôt qu'à droite, par exemple — sont précalculées
+  une fois pour toutes plutôt qu'à chaque image affichée, pour que le jeu reste fluide pendant un
+  combat chargé en effets.
+- **Lecture de l'animation.** Une fois tout ce travail fait, rsheet fournit directement l'objet qui
+  joue la bonne suite d'images à la bonne vitesse.
+
+Sans cette bibliothèque, chacune de ces étapes aurait dû être réécrite à la main pour chaque
+personnage et chaque effet — c'est ce travail d'outillage, invisible à l'écran, qui a demandé une
+bonne partie du temps de développement.
 
 ## Les effets et les éléments suivent le même principe
 
 Un coup de poing, un mur de feu, une rafale d'air : ce ne sont pas des calculs physiques complexes,
-mais le même principe que les personnages — une série d'images jouées à la suite. Chaque élément a
-son propre dossier d'effets, chacun étant lui-même une petite feuille de sprites :
+mais le même principe que les personnages, traité par la même bibliothèque — une série d'images
+jouées à la suite. Chaque élément a son propre dossier d'effets, chacun étant lui-même une petite
+feuille de sprites :
 
 ![Dossier des effets de feu](dossier_element_feu.png)
 
@@ -59,25 +86,22 @@ sur un détail aussi fin, surtout en plein mouvement ou en plein combat. C'est l
 permet à un dessin animé de paraître fluide alors que chaque image, prise isolément, est parfois
 imparfaite.
 
-## Un système de combat propre à chaque personnage
+## Le résultat, en plein combat
 
-Chaque personnage a ses propres touches, ses propres attaques, sa propre vitesse. Un tutoriel
-interactif accompagne les nouveaux joueurs pour découvrir ça pas à pas :
+Tout ce travail — détection des cases, fond retiré, tailles normalisées, variantes précalculées —
+ne sert qu'à une chose : qu'un combat reste lisible et nerveux, avec plusieurs personnages et
+plusieurs effets élémentaires affichés en même temps, sans ralentir.
 
-![Tutoriel des attaques](tutoriel_attaques.png)
+![Combo en plein combat](combat_combo.png)
 
-## L'énergie spéciale et l'attaque ultime
+![Attaque de feu](combat_feu.png)
 
-En plus de la vie, chaque personnage a une jauge d'énergie (le Chi) qui se remplit en touchant
-l'adversaire. Une fois pleine, elle débloque une attaque ultime propre au personnage :
-
-![Tutoriel de la jauge de Chi](tutoriel_chi.png)
-
-![Tutoriel de l'attaque ultime](tutoriel_ultime.png)
+![Combo air et feu](combat_air.png)
 
 ## En résumé
 
-Rien ici n'est magique : des images, rangées en séquences, jouées au bon rythme, avec des règles de
-jeu construites à la main par-dessus. La partie la plus longue n'a pas été de faire *fonctionner*
-ce principe, mais de l'ajuster personnage par personnage, effet par effet, jusqu'à ce que le
-résultat ressemble à ce qui avait été imaginé au départ.
+Rien ici n'est magique : des images, rangées en séquences, détectées et préparées par une
+bibliothèque dédiée (rsheet), jouées au bon rythme, avec des règles de jeu construites à la main
+par-dessus. La partie la plus longue n'a pas été de faire *fonctionner* ce principe, mais de
+l'outiller proprement, puis de l'ajuster personnage par personnage, effet par effet, jusqu'à ce que
+le résultat ressemble à ce qui avait été imaginé au départ.
